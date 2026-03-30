@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дисклеймер — Dodepovo</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        .disclaimer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .disclaimer-content {
+            background: linear-gradient(145deg, #1a1a2e, #161625);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+        }
+        
+        .disclaimer-content h1 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        .disclaimer-text {
+            color: #fff;
+            text-align: left;
+            margin: 20px 0;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .disclaimer-text h3 {
+            color: #ff8c00;
+            margin-top: 15px;
+        }
+        
+        .accept-btn {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .accept-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.5);
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #fff;
+        }
+        
+        .checkbox-container input {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="disclaimer-modal">
+        <div class="disclaimer-content">
+            <h1>⚠️ ВАЖНОЕ ПРЕДУПРЕЖДЕНИЕ</h1>
+            
+            <div class="disclaimer-text">
+                <h3>📜 Правила использования</h3>
+                <p>1. Этот сайт является учебным проектом и не является реальным казино.</p>
+                <p>2. Все предметы виртуальные и не имеют реальной ценности.</p>
+                <p>3. Вам должно быть 18+ лет для использования сайта.</p>
+                <p>4. Администрация не несёт ответственности за потерю виртуальных предметов.</p>
+                <p>5. Запрещено использование ботов и скриптов.</p>
+                
+                <h3>🔒 Конфиденциальность</h3>
+                <p>Ваши данные не защищены и обязательно будут переданы (проданы) третьим лицам.</p>
+                
+                <h3>💳 Платёжные данные</h3>
+                <p>Номер карты используется не только для идентификации и сохраняются.</p>
+            </div>
+            
+            <form method="POST">
+                {% csrf_token %}
+                <div class="checkbox-container">
+                    <input type="checkbox" id="accept" name="accept" required>
+                    <label for="accept">Я прочитал и принимаю все условия</label>
+                </div>
+                
+                <button type="submit" class="accept-btn" id="acceptBtn" disabled>
+                    ✅ Принять и продолжить
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('accept').addEventListener('change', function() {
+            document.getElementById('acceptBtn').disabled = !this.checked;
+        });
+    </script>
+</body>
+</html>

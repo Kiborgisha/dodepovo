@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodepovo — Case Opener</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <svg class="logo-icon" width="45" height="45" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 12V20C20 21.1 19.1 22 18 22H6C4.9 22 4 21.1 4 20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 12L12 7L20 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M2 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Dodepovo</span>
+        </div>
+        
+        <nav class="main-nav">
+            <button class="nav-btn active" data-page="cases">
+                <span class="icon">📦</span>
+                <span>Кейсы</span>
+            </button>
+            <button class="nav-btn" data-page="inventory">
+                <span class="icon">🎒</span>
+                <span>Инвентарь</span>
+                <span class="badge" id="invBadge">{{ inventory_count }}</span>
+            </button>
+        </nav>
+        
+        <div class="profile-section">
+            <div class="balance">
+                <span class="balance-icon">💰</span>
+                <span id="balance">{{ balance }} ₽</span>
+                <button id="addMoneyBtn" class="add-money-mini">+1000</button>
+            </div>
+            <div class="profile">
+                <div class="avatar">👤</div>
+                <span class="username">{{ username }}</span>
+                <a href="/logout/" style="color: #ff4757; margin-left: 10px;">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="casesPage" class="page active">
+            <div class="page-header">
+                <h1>
+                    <svg class="fire-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" style="vertical-align: middle; margin-right: 15px;">
+                        <path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/>
+                    </svg>
+                    Популярные кейсы
+                </h1>
+                <p>Открывай кейсы и получай крутую одежду</p>
+            </div>
+            
+            <div id="casesShowcase" class="cases-grid"></div>
+        </section>
+
+        <section id="inventoryPage" class="page">
+            <div class="page-header">
+                <h1>
+                    <svg class="backpack-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" style="vertical-align: middle; margin-right: 15px;">
+                        <path d="M6 7V20C6 21.1 6.9 22 8 22H16C17.1 22 18 21.1 18 20V7C18 5.9 17.1 5 16 5H8C6.9 5 6 5.9 6 7Z"/>
+                        <path d="M10 7V5C10 3.9 10.9 3 12 3C13.1 3 14 3.9 14 5V7" stroke-linecap="round"/>
+                        <path d="M6 11H18" stroke-linecap="round"/>
+                    </svg>
+                    Мой инвентарь
+                </h1>
+                <p>Все твои полученные предметы</p>
+            </div>
+            
+            <div id="inventoryItems" class="inventory-grid"></div>
+        </section>
+
+        <section id="openingArea" class="opening-section" style="display: none;">
+            <button class="back-to-cases" onclick="backToCases()">← Назад к кейсам</button>
+            <h2 id="selectedCaseTitle">Открытие кейса</h2>
+            
+            <div class="case-opening-container">
+                <div id="slotMachine" class="slot-machine">
+                    <p class="placeholder-text">⚡ Нажми "Открыть" чтобы начать ⚡</p>
+                </div>
+                
+                <button id="openBtn" class="open-case-btn">🔓 Открыть кейс</button>
+                
+                <div class="quantity-selector">
+                    <button class="qty-btn" data-qty="1">x1</button>
+                    <button class="qty-btn" data-qty="5">x5</button>
+                    <button class="qty-btn" data-qty="10">x10</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
