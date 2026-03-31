@@ -25,10 +25,22 @@ SECRET_KEY = 'django-insecure-)jb__4j_8c(ktqeb_zdbh)+7jpb%+=5^&0(cqsl*nqtt1!kr2&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['*'] 
 
 # Application definition
+if DEBUG:
+    import socket
+    hostname = socket.gethostname()
+    local_ip = socket.gethostbyname(hostname)
+    ALLOWED_HOSTS.extend([
+        'localhost',
+        '127.0.0.1',
+        local_ip,
+        '.localhost.run',
+        '.lhr.life',
+        '.trycloudflare.com',
+    ])
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -119,4 +131,4 @@ TEMPLATES_DIR = BASE_DIR / 'templates'
 # === НАСТРОЙКИ АВТОРИЗАЦИИ ===
 LOGIN_URL = 'login'  # Имя URL из main/urls.py
 LOGIN_REDIRECT_URL = 'index'  # Куда перенаправить после входа
-LOGOUT_REDIRECT_URL = 'login'  # Куда перенаправить после выхода
+LOGOUT_REDIRECT_URL = 'login'  # Куда перенаправить после выхода+

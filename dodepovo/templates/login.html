@@ -5,8 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вход — Dodepovo</title>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <style>
+        /* === СТИЛИ ДЛЯ ВХОДА (если styles.css не грузится) === */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        .auth-box {
+            background: linear-gradient(145deg, rgba(42,42,62,0.9), rgba(31,31,46,0.9));
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+        }
+        .auth-box h1 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #fff;
+        }
+        .register-link a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        .error-notification {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #ff4444;
+            font-size: 0.9rem;
+        }
+        .success-notification {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+            border: 2px solid #00e676;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -14,10 +102,14 @@
         <div class="auth-box">
             <h1>🔐 Вход</h1>
             
-            <!-- === УСПЕШНЫЕ СООБЩЕНИЯ === -->
+            <!-- === СООБЩЕНИЯ === -->
             {% if messages %}
                 {% for message in messages %}
-                    {% if message.tags == 'success' %}
+                    {% if message.tags == 'error' %}
+                    <div class="error-notification">
+                        <p>❌ {{ message }}</p>
+                    </div>
+                    {% elif 'создан' in message or 'Аккаунт' in message %}
                     <div class="success-notification">
                         <p>✨ {{ message }}</p>
                     </div>
@@ -25,23 +117,9 @@
                 {% endfor %}
             {% endif %}
             
-            <!-- === ФОРМА === -->
+            <!-- === ФОРМА ВХОДА (ОТКРЫВАЮЩИЙ ТЕГ + CSRF) === -->
             <form method="POST">
                 {% csrf_token %}
-                
-                <!-- === ОШИБКИ ФОРМЫ (ОБЯЗАТЕЛЬНО!) === -->
-                {% if form.errors %}
-                <div class="error-notification">
-                    {% for field in form %}
-                        {% for error in field.errors %}
-                        <div class="error-message">❌ {{ error }}</div>
-                        {% endfor %}
-                    {% endfor %}
-                    {% for error in form.non_field_errors %}
-                    <div class="error-message">❌ {{ error }}</div>
-                    {% endfor %}
-                </div>
-                {% endif %}
                 
                 <div class="form-group">
                     <label>Имя пользователя</label>

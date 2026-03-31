@@ -49,6 +49,16 @@ def login_view(request):
     else:
         form = LoginForm()
     return render(request, 'login.html', {'form': form})
+    @login_required
+    def logout_view(request):
+        """Выход"""
+        logout(request)
+        
+        # Очищаем все сообщения перед редиректом
+        storage = messages.get_messages(request)
+        storage.used = True
+        
+        return redirect('login')
 
 @login_required
 def logout_view(request):
@@ -119,3 +129,5 @@ def load_inventory_api(request):
         })
     except Exception as e:
         return JsonResponse({'status': 'error', 'message': str(e)}, status=400)
+from django.contrib import messages
+
